@@ -12,9 +12,11 @@ SCNO predicts a two-dimensional pressure field from a velocity model, a source a
 | Reproduce the paired layered pressure-head comparison | `scno-pressure-heads` | The frozen E200+U96 model, its training and split records, and the layered pressure fields |
 | Adapt a pretrained SCNO to two observed pressure snapshots | `scno-two-frame` | A compatible checkpoint, its matching metadata and a two-frame NPZ |
 | Train the Marmousi background and scattered-pressure operator | `scno-marmousi-paired` | Paired full-field data, ordinary validation references and the two initialization runs |
+| Run the 2 s MLENO Marmousi operator | `mleno-marmousi-forward` | A W96 checkpoint and a 201 × 201 velocity/source NPZ |
+| Invert the registered Marmousi B5 gathers with frozen MLENO E600 | `mleno-e600-fwi` | E600, the acquisition files, the registered gathers and the initial and true velocity models |
 | Run comparison models | `fno-train`, `deeponet-train`, `mionet-ufno-train` | The experiment-specific corpus, time support and any parent checkpoint |
 
-The release contains training and fine-tuning source. Experiment datasets, pretrained weights and reference wavefields are supplied separately by the person running the experiment. The [workflow guide](docs/WORKFLOWS.md) gives the input formats, checkpoint requirements and output files for the main experiments and lists all 17 training and fine-tuning entries.
+The [SCNO workflow guide](docs/WORKFLOWS.md) gives the training and fine-tuning inputs. The [MLENO Marmousi guide](docs/MLENO_MARMOUSI.md) covers W96 pretraining, 2 s prediction, shot-19 adaptation, frozen E600 and Revolve FWI, and experimental B5 calibration. Supply the experiment datasets, checkpoints and reference wavefields separately.
 
 ## Inspect the code
 
@@ -26,6 +28,8 @@ cd SCNO
 python3 run.py check
 python3 run.py list train
 python3 run.py list finetune
+python3 run.py list forward
+python3 run.py list fwi
 python3 run.py show scno-train
 ```
 
@@ -49,6 +53,6 @@ The [workflow registry](docs/workflows.json) records the source file and import 
 
 ## Release checks
 
-All 17 entry points opened their own command-line help on a CPU installation of Python 3.12.7 and PyTorch 2.8.0. A synthetic 201 × 201 layered example exercised the forward and backward passes, and the native-grid Marmousi configuration constructed a model with 14,672,980 parameters. A separate test updated the rank-four fine-tuning parameters and differentiated the discrete wave-equation residual. The paper's accuracy measurements use the registered experiment data described in the [workflow guide](docs/WORKFLOWS.md).
+For the initial SCNO release, all 17 entry points opened their own command-line help on a CPU installation of Python 3.12.7 and PyTorch 2.8.0. A synthetic 201 × 201 layered example exercised the forward and backward passes, and the native-grid Marmousi configuration constructed a model with 14,672,980 parameters. A separate test updated the rank-four fine-tuning parameters and differentiated the discrete wave-equation residual. The SCNO paper's accuracy measurements use the registered experiment data described in the [SCNO workflow guide](docs/WORKFLOWS.md).
 
 The elastic comparison model uses the SOAP optimizer. Its upstream [license and attribution](forward/elastic/elastic_soap_batch24_final_20261030/source_snapshot/eno/optim/vendor/SOAP_LICENSE.txt) accompany the implementation.

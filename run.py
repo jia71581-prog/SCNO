@@ -1,4 +1,4 @@
-"""List, inspect, verify, and run SCNO training and fine-tuning workflows."""
+"""List, inspect, verify, and run SCNO and MLENO workflows."""
 
 import argparse
 import hashlib
@@ -73,7 +73,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     listing = commands.add_parser("list", help="list workflows")
-    listing.add_argument("group", nargs="?", choices=("train", "finetune"))
+    groups = tuple(dict.fromkeys(workflow["group"] for workflow in workflows.values()))
+    listing.add_argument("group", nargs="?", choices=groups)
     describe = commands.add_parser("show", help="display the registered entry point")
     describe.add_argument("workflow", choices=workflows)
     run = commands.add_parser("run", help="run a workflow with its own CLI arguments")

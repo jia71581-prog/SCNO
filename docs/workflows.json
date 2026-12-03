@@ -319,5 +319,67 @@
       "shared/qinghua_operator/src/native400_runtime/compat/base_marmousi/snapshot",
       "shared/qinghua_operator"
     ]
+  },
+  "mleno-marmousi-pretrain": {
+    "group": "train",
+    "script": "forward/mleno/marmousi/train_multiband_w96_sobol.py",
+    "pythonpath": [
+      "forward/mleno/marmousi"
+    ]
+  },
+  "mleno-marmousi-forward": {
+    "group": "forward",
+    "script": "forward/mleno/marmousi/run_forward.py",
+    "pythonpath": [
+      "forward/mleno/marmousi"
+    ]
+  },
+  "mleno-marmousi-ablations": {
+    "group": "forward",
+    "script": "finetune/mleno/marmousi/run_plan_a_ablations.py",
+    "pythonpath": [
+      "forward/mleno/marmousi",
+      "finetune/mleno/marmousi"
+    ]
+  },
+  "mleno-shot19-ft600": {
+    "group": "finetune",
+    "script": "finetune/mleno/marmousi/train_continue.py",
+    "pythonpath": [
+      "forward/mleno/marmousi",
+      "finetune/mleno/marmousi"
+    ]
+  },
+  "mleno-shot19-ft800": {
+    "group": "finetune",
+    "script": "finetune/mleno/marmousi/train_one.py",
+    "pythonpath": [
+      "forward/mleno/marmousi",
+      "finetune/mleno/marmousi"
+    ]
+  },
+  "mleno-e600-fwi": {
+    "group": "fwi",
+    "script": "inverse/marmousi/e600/run_e600_fwi.py",
+    "pythonpath": [
+      "inverse/marmousi/e600",
+      "forward/mleno/marmousi"
+    ]
+  },
+  "mleno-e600-calibrate": {
+    "group": "finetune",
+    "script": "inverse/marmousi/e600/calibrate_e600.py",
+    "pythonpath": [
+      "inverse/marmousi/e600",
+      "forward/mleno/marmousi"
+    ]
+  },
+  "mleno-e600-defect-fwi": {
+    "group": "fwi",
+    "script": "inverse/marmousi/e600/e600_defect_calibration.py",
+    "pythonpath": [
+      "inverse/marmousi/e600",
+      "forward/mleno/marmousi"
+    ]
   }
 }
